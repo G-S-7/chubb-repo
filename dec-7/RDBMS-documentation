@@ -1,0 +1,18 @@
+What's an RDBMS?
+RDBMS stands for Relational Database Management System. It is a software program used to create, manage, and query relational databases where data is organized into structured rows and columns. 
+
+Advantages of RDBMS:
+1. Easy to manage since each table can be independently manipulated.
+2. RDBMSs allow fine‑grained permissions so only authorized users can access or modify specific tables or fields. 
+3. Because data is normalized, updates happen in one place rather than across multiple files, reducing redundancy.
+4. RDBMS support client-side architecture allowing multiple users to reliably access and store data simultaneously.
+5. RDBMS transactions follow Atomicity, Consistency, Isolation, Durability, ensuring reliable updates even under heavy load or system failures.
+
+What's a table in RDBMS?
+A table in RDBMS is a collection of related data organized in the form of rows and columns. Each table represents one entity in an ER diagram.
+
+What are Primary and Foreign Keys in RDBMS?
+A primary key is an attribute that uniquely identifies each row in a table.
+A foreign key attribute that references the primary key of another table.
+Tables link to one another using primary keys and foreign keys, typically using SQL.
+
