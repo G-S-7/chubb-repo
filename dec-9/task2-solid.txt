@@ -1,0 +1,282 @@
+Solid Design Principles:
+SOLID principles are five object-oriented design principles used to create maintainable, flexible, and loosely coupled software.
+
+S - Single Responsibility Principle
+A class should have one, and only one, reason to change.
+Real-Life Example – Restaurant: Without SRP, a single RestaurantManager class handles food preparation, payment processing, and customer service. With SRP, these responsibilities are divided into Chef, Cashier, and Waiter classes.
+
+O - Open/Closed Principle
+Software entities should be open for extension, but closed for modification
+Real-Life Example – Payment System: An e-commerce application can introduce new payment methods, such as PayPal or UPI, without modifying its existing payment-processing logic.
+
+abstract class Payment {
+    public abstract void pay(int amount);
+}
+class CreditCard extends Payment {
+    @Override public void pay(int amount){
+        System.out.println("Credit Card: " + amount);
+    }
+}
+class PayPal extends Payment {
+    @Override public void pay(int amount){
+        System.out.println("PayPal: " + amount);
+    }
+}
+
+public class Main {
+    public static void processPayment(Payment payment,
+                                      int amount){
+        payment.pay(amount);
+    }
+
+    public static void main(String[] args){
+        CreditCard card = new CreditCard();
+        PayPal paypal = new PayPal();
+        processPayment(card, 100);
+        processPayment(paypal, 200);
+    }
+}
+
+L - Liskov Substitution Principle
+Objects of a superclass should be replaceable with objects of its subclasses
+Real-Life Example – Rectangle and Square: A mutable rectangle allows its width and height to change independently, whereas a square must maintain equal sides. Making a mutable square inherit from such a rectangle can violate its expected behavior.
+To follow LSP, both classes can implement a common Shape abstraction containing an area() method, without inheriting independent dimension setters.
+
+I - Interface Segregation Principle
+Clients should not be forced to depend on interfaces they do not use.
+Real-Life Example – Restaurant Menu: A common menu interface containing getVegItems() and getNonVegItems() would force a vegetarian-only restaurant to implement an unnecessary non-vegetarian method. Separate interfaces eliminate this dependency.
+
+D - Dependency Inversion Principle
+1. High-level and low-level modules should depend on abstractions.
+2. Abstractions should not depend on implementation details; implementation details should depend on abstractions.
+
+Real-Life Example – Version Control System: A development team can perform version-control operations through a common abstraction instead of depending directly on a specific tool such as Git.
+import java.util.function.Consumer;
+​// Java does not have direct support for abstract classes
+// with default methods, so we will use an interface with
+// default methods for the version control system.
+​interface IVersionControl {
+    void commit(String message);
+    default void close(){};
+}
+​
+class GitVersionControl implements IVersionControl {
+    @Override public void commit(String message)
+    {
+        System.out.println("Git Commit: " + message);
+    }
+}
+​
+class DevelopmentTeam {
+    private final IVersionControl vc;
+​
+    public DevelopmentTeam(IVersionControl control)
+    {
+        this.vc = control;
+    }
+​
+    public void saveChanges()
+    {
+        vc.commit("Initial commit");
+    }
+}
+​
+public class Main {
+    public static void main(String[] args)
+    {
+        GitVersionControl git = new GitVersionControl();
+        DevelopmentTeam team = new DevelopmentTeam(git);
+        team.saveChanges();
+    }
+}
+
+
+copilot:
+Explain the existing application, its execution flow, data structures and methods. Do not modify any files.
+Add validation to reject duplicate order IDs, empty customer names, negative prices and quantities less than one. Preserve existing functionality and do not introduce external dependencies.
+
+What are design patterns?
+Design patterns are reusable solutions to common software design problems that help developers build cleaner and more maintainable systems.
+They act as templates for solving issues related to object creation, structure, and behaviour.
+
+Explain any three design patterns.
+1. Singleton Design Pattern: The Singleton Design Pattern ensures that a class has only one instance and provides a global access point to it. It is used when we want centralized control of resources, such as managing database connections, configuration settings or logging.
+class Singleton {
+    private static Singleton obj;
+    private Singleton() {}
+
+    // Only one thread can execute this at a time
+    public static synchronized Singleton getInstance()
+    {
+        if (obj == null)
+            obj = new Singleton();
+        return obj;
+    }
+}
+
+2. Factory Method Design: This design pattern is typically helpful when it’s necessary to separate the construction of an object from its implementation. With the use of this design pattern, objects can be produced without having to define the exact class of object to be created. 
+// Library classes
+abstract class Vehicle {
+    public abstract void printVehicle();
+}
+
+class TwoWheeler extends Vehicle {
+    public void printVehicle()
+    {
+        System.out.println("I am two wheeler");
+    }
+}
+
+class FourWheeler extends Vehicle {
+    public void printVehicle()
+    {
+        System.out.println("I am four wheeler");
+    }
+}
+
+// Factory Interface
+interface VehicleFactory {
+    Vehicle createVehicle();
+}
+
+// Concrete Factory for TwoWheeler
+class TwoWheelerFactory implements VehicleFactory {
+    public Vehicle createVehicle()
+    {
+        return new TwoWheeler();
+    }
+}
+
+// Concrete Factory for FourWheeler
+class FourWheelerFactory implements VehicleFactory {
+    public Vehicle createVehicle()
+    {
+        return new FourWheeler();
+    }
+}
+
+// Client class
+class Client {
+    private Vehicle pVehicle;
+
+    public Client(VehicleFactory factory)
+    {
+        pVehicle = factory.createVehicle();
+    }
+
+    public Vehicle getVehicle() { return pVehicle; }
+}
+
+// Driver program
+public class GFG {
+    public static void main(String[] args)
+    {
+        VehicleFactory twoWheelerFactory = new TwoWheelerFactory();
+        Client twoWheelerClient = new Client(twoWheelerFactory);
+        Vehicle twoWheeler = twoWheelerClient.getVehicle();
+        twoWheeler.printVehicle();
+
+        VehicleFactory fourWheelerFactory= new FourWheelerFactory();
+        Client fourWheelerClient = new Client(fourWheelerFactory);
+        Vehicle fourWheeler = fourWheelerClient.getVehicle();
+        fourWheeler.printVehicle();
+    }
+}
+3.Observer Design Pattern is a behavioral pattern that creates a one-to-many relationship between a subject and its observers. When the subject's state changes, all dependent observers are notified and updated automatically, ensuring synchronized communication.
+import java.util.ArrayList;
+import java.util.List;
+
+// Observer Interface
+interface Observer {
+    void update(String weather);
+}
+
+// Subject Interface
+interface Subject {
+    void addObserver(Observer observer);
+    void removeObserver(Observer observer);
+    void notifyObservers();
+}
+
+// ConcreteSubject Class
+class WeatherStation implements Subject {
+    private List<Observer> observers = new ArrayList<>();
+    private String weather;
+
+    @Override
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers() {
+        for (Observer observer : observers) {
+            observer.update(weather);
+        }
+    }
+
+    public void setWeather(String newWeather) {
+        this.weather = newWeather;
+        notifyObservers();
+    }
+}
+
+// ConcreteObserver Class
+class PhoneDisplay implements Observer {
+    private String weather;
+
+    @Override
+    public void update(String weather) {
+        this.weather = weather;
+        display();
+    }
+
+    private void display() {
+        System.out.println("Phone Display: Weather updated - " + weather);
+    }
+}
+
+// ConcreteObserver Class
+class TVDisplay implements Observer {
+    private String weather;
+
+    @Override
+    public void update(String weather) {
+        this.weather = weather;
+        display();
+    }
+
+    private void display() {
+        System.out.println("TV Display: Weather updated - " + weather);
+    }
+}
+
+// Usage Class
+public class WeatherApp {
+    public static void main(String[] args) {
+        WeatherStation weatherStation = new WeatherStation();
+
+        Observer phoneDisplay = new PhoneDisplay();
+        Observer tvDisplay = new TVDisplay();
+
+        // Register observers
+        weatherStation.addObserver(phoneDisplay);
+        weatherStation.addObserver(tvDisplay);
+
+        // Simulating weather changes
+        weatherStation.setWeather("Sunny");
+        weatherStation.setWeather("Rainy");
+        weatherStation.setWeather("Cloudy");
+
+        // Remove one observer
+        weatherStation.removeObserver(tvDisplay);
+
+        // Notify remaining observer
+        weatherStation.setWeather("Windy");
+    }
+}

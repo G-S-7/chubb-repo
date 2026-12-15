@@ -1,0 +1,114 @@
+What is SDLC?
+A Software Development Lifecycle is describes the typical stages that a development effort goes through to deliver and maintain software. SDLC provides structure, but success depends on how thoughtfully it is applied, not just whether it is followed.
+
+Stages of the Software Development Life Cycle:
+The Software Development Life Cycle (SDLC) typically consists of six or seven stages, depending on the development model used.
+
+Stage 1: Planning & Feasibility Analysis
+This stage determines whether the project is technically, financially, and operationally feasible.
+Activities: Feasibility analysis, cost estimation, scheduling, resource planning
+Output: Project Plan, Feasibility Report
+Key Roles: Project Managers, Senior Engineers, Stakeholders
+
+Stage 2: Requirement Specification (SRS)
+In this stage, detailed functional and non-functional requirements are documented clearly and approved by stakeholders.
+Activities: Requirement gathering, validation, documentation
+Output: Software Requirement Specification (SRS)
+Key Roles: Business Analysts, Product Owners
+
+Stage 3: System Design
+In this stage, the approved requirements are transformed into a technical blueprint for implementation.
+High-Level Design (HLD): Defines system architecture, technology stack, database design, and major modules.
+Low-Level Design (LLD): Specifies component logic, APIs, data structures, and workflows.
+Output: Design Document Specification (DDS)
+
+Stage 4: Development (Coding)
+Developers build the software based on the approved design.
+Activities: Coding, code reviews, unit testing, version control management
+Tools: IDEs, version control systems, debuggers
+Output: Source code, executable application
+Key Roles: Frontend, Backend, Full Stack Developers
+
+Stage 5: Testing
+Testing ensures the software meets requirements and is free from defects before release.
+Types of Testing include:
+Unit Testing: Verifies individual components
+Integration Testing: Ensures modules work together
+System Testing: Validates the complete system
+User Acceptance Testing (UAT): Confirms business requirements are met
+Output: Test cases, defect reports, and quality metrics.
+
+Stage 6: Deployment
+The tested software is released to users.
+Activities: Production setup, deployment, smoke testing
+Modern Approach: Continuous Integration and Continuous Deployment (CI/CD) pipelines for faster and reliable releases
+Output: Live application
+Key Roles: DevOps Engineers, Release Managers
+
+Stage 7: Maintenance
+Post-deployment support ensures long-term usability.
+Activities: Bug fixes, performance tuning, updates, feature enhancements
+Output: Patches, updates, new versions
+Key Roles: Support Engineers, Developers
+
+Software Development Life Cycle Models
+Software Development Models are structured frameworks that guide the planning, execution, and delivery of software projects. They define the sequence of development stages, such as requirements, design, coding, testing, and deployment.
+Common Models: 
+Waterfall Model
+Agile Model
+V-Model
+Spiral Model
+Incremental Model
+RAD Model
+
+Real Life Example of SDLC
+Banking Application Development using SDLC:
+Planning & Analysis: Identify banking features such as account management, fund transfers, and security requirements.
+Design: Create UI designs, system architecture, databases, and technology stack.
+Development: Implement frontend interfaces, backend services, and APIs.
+Testing: Conduct functional, performance, and security testing.
+Deployment & Maintenance: Release the application and continuously monitor, fix defects, and add enhancements.
+
+What is Agile Methodology and what is Scrum?
+The agile model is a combination of iterative and incremental process models. 
+
+The steps involve in agile SDLC models are:
+Steps of Agile SDLC Model
+The agile model is a combination of iterative and incremental process models. The steps involve in agile SDLC models are: 
+
+Phases-of-Agile-SDLC
+Phases of Agile SDLC
+Requirement gathering
+Design the Requirements
+Coding
+Testing
+Deployment
+Feedback
+1. Requirement Gathering: In requirement Gathering collaboration takes place with stakeholders to understand and prioritize needs for the project, that focus on delivering value. In this step techniques like user stories and workshops for effective communication.
+
+2. Design the Requirements: In design the requirement step that gathered requirements is translated into actionable tasks, breaking them down into smaller, manageable chunks. In this step developers develop visual representations of the solution, such as wireframes or prototypes, to get early feedback and ensure alignment with stakeholder expectations.
+
+3. Coding: During the coding step, the development team implements the software in short, iterative cycles known as sprints. Each sprint focuses on delivering small, functional increments of the product. Developers write code, continuously integrate it into the main codebase, and regularly commit changes to detect and address issues early.
+
+4. Testing / Quality Assurance: Testing is an integral part of each iteration, ensuring the quality and functionality of the software. Unit tests are written to verify individual components, while integration tests check that different parts of the system work together as intended. User Acceptance Testing (UAT) involves end-users testing the software in real-world scenarios to ensure it meets their needs.
+
+5. Deployment: Deployment involves releasing the software increments to production frequently and reliably. Automated deployment tools makes the process, allowing for quick and consistent releases. Monitoring the deployment process and system performance helps identify and resolve any issues promptly.
+
+6. Feedback: Feedback is crucial for continuous improvement in Agile. Stakeholders and end-users provide feedback through surveys, direct communication, and usage analytics. This feedback is used to refine requirements, prioritize changes, and identify areas for improvement.
+
+What is Planning Meeting in Agile?
+Sprint Planning is held at the beginning of each sprint (typically two to four weeks long) to plan and agree on the work the team will complete. The Product Owner presents the highest-priority items from the product backlog, the team discusses and estimates the effort for each item, and then commits to a set of tasks, which becomes the sprint backlog.
+Participants:
+Scrum Master: Facilitates the meeting, keeps the team focused on the sprint goal, and helps resolve issues.
+Product Owner: Presents backlog items and clarifies requirements.
+Development Team: Estimates effort, commits to tasks, and creates the sprint backlog.
+Frequency and Duration:
+Frequency: Once per sprint, at the start.
+Duration: Typically 1-2 hours for a two-week sprint; longer sprints need more time.
+
+What is Daily Standup Meeting in Agile?
+The Daily Scrum is a 15-minute event for the Developers of the Scrum Team to answer questions like:
+What did you work on yesterday?
+What will you be working on today?, and
+Are there any impediments?
+The purpose of the Daily Scrum is to inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary, adjusting the upcoming planned work.

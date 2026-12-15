@@ -1,0 +1,17 @@
+Requirement Document -- PO / Client
+ Text and Wire frames
+
+Technical Document -- TL and Arch -- Scaling, Availablity, Redudancy, Resilience
+Classes, DB Schema, SQL / NOSQL, API, Logging ......
+
+Planning Meeting
+Start working on the Features -- Coding Phase -- SSEs and SEs -- Sanity Testing
+Checkin the code -- Raise a PR -- Approve -- Deployed -- QA Server
+
+Testing Phase
+QA -- Test -- Int testing, black box testing, load testing, stress tesing, regresstion, automation
+
+Raise Bugs -- Dev will fix bugs -- Green
+
+GO LIVE --- Prod Env
+Prod issues -- Priority -- fix
