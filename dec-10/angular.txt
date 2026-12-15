@@ -1,0 +1,36 @@
+What is Angular?
+Angular is a popular open-source Typescript framework created by Google for developing web applications. 
+
+Features of Angular
+It uses components and directives. Components are the directives with a template.
+It is written in Microsoft’s TypeScript language, which is a superset of ECMAScript 6 (ES6).
+Angular is supported by all the popular mobile browsers.
+Properties enclosed in “()” and “[]” are used to bind data between the view and the model.
+It provides support for TypeScript and JavaScript.
+Angular uses @Route Config{(…)} for routing configuration.
+It has a better structure compared to AngularJS, easier to create and maintain for large applications but behind AngularJS in the case of small applications.
+It comes with the Angular CLI tool.
+
+What is Component Driven Architecture?
+Angular’s component-based structure helps break down large applications into smaller, manageable parts, making development and maintenance easier.
+Example:
+ // Import Angular core modules
+import { Component } from '@angular/core';
+
+// Define the AppComponent
+@Component({
+    selector: 'app-root',
+    template: '<h1>Welcome to the Angular Tutorial</h1>',
+    styles: ['h1 { color: blue; }']
+})
+export class AppComponent {
+    title = 'angular-tutorial';
+}
+Now, open your browser and visit http://localhost:4200 to see your Angular app in action.
+In this example,
+The AppComponent class is decorated with @Component, which defines its selector, template, and styles.
+The template uses Angular's interpolation syntax to display a simple "Welcome to the Angular Tutorial" message.
+The AppComponent class defines the component logic and properties.
+
+What is routing in Angular?
+Angular Routing is a technology to build single-page applications that provide multi-page services at a single port. It enables seamless navigation and loading of the different pages. When an Angular app is started then the whole component is only loaded at once and dynamically reloads the requested pages through routing technology.
