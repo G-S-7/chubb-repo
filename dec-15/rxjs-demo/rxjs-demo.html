@@ -1,0 +1,82 @@
+<!-- <button (click)="startObservable()">RxJS Demo</button> -->
+<!-- <h2>Live Temperature Monitoring</h2>
+
+<button (click)="startObservable()">
+    Start Monitoring
+</button>
+
+<button (click)="stopObservable()">
+    Stop Monitoring
+</button> -->
+
+<!-- <h2>Observable Counter</h2>
+
+<h1>{{ counter() }}</h1>
+
+<button (click)="startCounter()">Start</button>
+
+<button (click)="stopCounter()">Stop</button>
+
+<button (click)="resetCounter()">Reset</button> -->
+<!-- 
+<h2>Live Temperature Monitoring</h2>
+
+<button (click)="startObservable()">
+    Start Monitoring
+</button>
+
+<button (click)="stopObservable()">
+    Stop Monitoring
+</button> -->
+
+<!-- <button (click)="squareNumbers()">Task 1</button>
+<button (click)="filterSalaries()">Task 2</button>
+<button (click)="generateTenNumbers()">Task 3</button>
+<button (click)="generateMultiplesOf5()">Task 4</button>
+<button (click)="squareOfOddNos()">Task 5</button> -->
+<!-- <button (click)="startObservable()">
+    Start Monitoring
+</button> -->
+<!-- <h2>Notification System</h2>
+
+<button (click)="subscribeUser1()">Subscribe User 1</button>
+
+<button (click)="subscribeUser2()">Subscribe User 2</button>
+
+<br><br>
+
+<button (click)="sendNotification()">Send Notification</button>
+
+<br><br>
+
+<button (click)="unsubscribeUser1()">Unsubscribe User 1</button>
+
+<button (click)="unsubscribeUser2()">Unsubscribe User 2</button> -->
+
+<!-- <h2>
+    Behaviur Subject Demo
+</h2>
+<button (click)="startObservable()">Start</button> -->
+
+<h2>Shopping Cart</h2>
+<p>Current Cart Count</p>
+<h1>{{count}}</h1>
+<button [disabled]="count===0" (click)="removeProduct()"> - Remove</button>
+<button (click)="addProduct()"> + Product</button>
+<h3>Subscriber 1</h3>
+@if(!subscribedUser1()){
+    <p>Not subscribed</p>
+    <button (click)="subscribeUser1()">Subscribe</button>
+}
+@else{
+    <button (click)="unsubscribeUser1()">Unsubscribe</button>
+}
+<h3>Subscriber 2</h3>
+@if(!subscribedUser2()){
+    <p>Not subscribed</p>
+    <button (click)="subscribeUser2()">Subscribe</button>
+}
+@else{
+    <button (click)="unsubscribeUser2()">Unsubscribe</button>
+}
+<button (click)="reset()">Reset Demo</button>
