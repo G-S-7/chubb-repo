@@ -1,0 +1,18 @@
+1. constructor: A lifecycle hook that runs when Angular instantiates the component. This step marks the creation of the component in its lifecycle.
+
+2. ngOnChanges: A lifecycle hook that runs every time the component's inputs have changed. This step happens before the component's own template is checked. This means that you can update the component's state based on its initial input values. During initialization, the first ngOnChanges runs before ngOnInit.
+
+3. ngOnInit: A lifecycle hook that runs once after Angular has initialized all the component's inputs. This step happens before the component's own template is initialized. This means that you can update the component's state based on its initial input values.
+
+4. ngDoCheck:
+The ngDoCheck method runs before every time Angular checks a component's template for changes. You can use this lifecycle hook to manually check for state changes outside of Angular's normal change detection, manually updating the component's state. During initialization, the first ngDoCheck runs after ngOnInit.
+
+5. ngAfterContentInit: Runs once after all the children nested inside the component (its content) have been initialized.
+
+6. ngAfterContentChecked:  Runs every time the children nested inside the component (its content) have been checked for changes.
+
+7. ngAfterViewInit: Runs once after all the children in the component's template (its view) have been initialized.
+
+8. ngAfterViewChecked: Runs every time the children in the component's template (its view) have been checked for changes.
+
+9. ngOnDestroy:	Runs once before the component is destroyed. This step marks the destruction of the component in its lifecycle.
