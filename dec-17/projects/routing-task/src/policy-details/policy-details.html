@@ -1,0 +1,15 @@
+@if(policy){
+    <h1>Policy Details</h1>
+<p>Policy ID: {{policy.id}}</p>
+<p>Name: {{policy.name}}</p>
+<p>Description: {{policy.description}}</p>
+<p>Category: {{policy.category}}</p>
+<p>Premium: {{policy.premium}}</p>
+<p>Coverage: {{policy.coverage}}</p>
+<p>Duration: {{policy.duration}}</p>
+<p>Status: {{policy.status}}</p>
+}
+@else{
+    <p>Policy not found</p>
+}
+<a routerLink="/policies">Back to policies ⬅️</a>

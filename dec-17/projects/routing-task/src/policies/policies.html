@@ -1,0 +1,24 @@
+<h1>All Polcies</h1>
+<table>
+    <tr>
+        <th>Policy ID</th>
+        <th>Name</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @for(policy of policies; track policy.id){
+    <tr>
+        <td>{{policy.id}}</td>
+        <td>{{policy.name}}</td>
+        <td>{{policy.duration}}</td>
+        <td>{{policy.status}}</td>
+        <td><a [routerLink]="['/policies', policy.id]">View Details</a></td>
+    </tr>
+    }
+    @empty{
+        <tr>
+            <th rowspan="5">No policies available.</th>
+        </tr>
+    }
+</table>
