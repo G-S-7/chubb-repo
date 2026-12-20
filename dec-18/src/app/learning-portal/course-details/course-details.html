@@ -1,0 +1,30 @@
+@if (course$ | async; as course) {
+
+  <h3>Course Details</h3>
+
+  <p>
+    <b>Course ID:</b> {{ course.id }}
+  </p>
+
+  <p>
+    <b>Course Name:</b> {{ course.name }}
+  </p>
+
+  <p>
+    <b>Category:</b> {{ course.category }}
+  </p>
+
+  <p>
+    <b>Duration:</b> {{ course.duration }} hours
+  </p>
+
+  <p>
+    <b>Fee:</b>
+    {{ course.fee | currency:'INR':'symbol':'1.0-0' }}
+  </p>
+
+  <a routerLink="/courses">
+    Back to Courses
+  </a>
+
+}

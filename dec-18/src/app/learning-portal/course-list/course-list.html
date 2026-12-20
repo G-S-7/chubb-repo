@@ -1,0 +1,69 @@
+<nav>
+  @for (category of categories; track category) {
+    <a [routerLink]="['/courses']"  [queryParams]="category === 'All'? {}: { category: category }">
+      {{ category }}
+    </a>
+    @if (!$last) {
+      |
+    }
+  }
+</nav>
+
+
+<p>
+  Selected category:
+  {{ selectedCategory$ | async }}
+</p>
+
+
+@if (filteredCourses$ | async; as courses) {
+
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Course</th>
+        <th>Category</th>
+        <th>Duration</th>
+        <th>Fee</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of courses; track course.id) {
+        <tr>
+          <td>
+            {{ course.id }}
+          </td>
+
+          <td>
+            {{ course.name }}
+          </td>
+
+          <td>
+            {{ course.category }}
+          </td>
+
+          <td>
+            {{ course.duration }} hours
+          </td>
+
+          <td>
+            {{ course.fee | currency:'INR':'symbol':'1.0-0' }}
+          </td>
+
+          <td>
+            <a [routerLink]="['/courses', course.id]">
+              View Details
+            </a>
+          </td>
+
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+}
