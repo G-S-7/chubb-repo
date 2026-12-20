@@ -1,0 +1,8 @@
+<h1>Dashboard</h1>
+<a routerLink="/dashboard/tickets">Tickets</a> | 
+<a routerLink="/dashboard/summary">Summary</a>
+<hr>
+@if(loading()){
+    <p>Loading ticket details (3-second resolver delay)...</p>
+}
+<router-outlet></router-outlet>

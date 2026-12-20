@@ -1,0 +1,48 @@
+<h1>Administration</h1>
+<p>Welcome, Administrator.</p>
+<p>Only users with admin access can access this page.</p>
+<h3>Open Support Tickets</h3>
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Issue</th>
+            <th>Department</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @for (ticket of openTickets(); track ticket.id) {
+
+        <tr>
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.issue }}</td>
+            <td>{{ ticket.department }}</td>
+            <td>{{ ticket.priority }}</td>
+            <td>{{ ticket.status }}</td>
+
+            <td>
+                <button type="button" (click)="resolveTicket(ticket.id)">
+                    Resolve
+                </button>
+            </td>
+        </tr>
+        } @empty {
+
+        <tr>
+            <td colspan="6">
+                All tickets are resolved!
+            </td>
+        </tr>
+
+        }
+
+    </tbody>
+
+</table>
