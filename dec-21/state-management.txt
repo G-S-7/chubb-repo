@@ -1,0 +1,35 @@
+State Management in Angular:
+State management organizes how data changes over time.
+Signals - For state that belongs to a single component
+Service + Signals - When multiple components need to read and modify the same data
+Classic NgRx Store - For strict unidirectional data flow, Redux DevTools time-travel debugging, or an auditable, replay-able log of state transitions across many interconnected features.
+
+What is NgRx?
+NgRx is a state management library for Angular applications that is heavily influenced by Redux, a predictable state container for JavaScript apps. It implements the Redux pattern of unidirectional data flow and immutable state to manage application state in a consistent and scalable way.
+
+What is a Store?
+Store is RxJS powered global state management for Angular applications, inspired by Redux. Store is a controlled state container designed to help write performant, consistent applications on top of Angular.
+
+State is accessed with the Store, an observable of state and an observer of actions.
+
+What is an Action?
+Actions are plain objects that represent unique events or intents that describe something that has happened in the application. 
+
+Actions describe unique events that are dispatched from components and services to the store, which then triggers state changes via reducers.
+
+What is a Reducer?
+Reducers are pure functions responsible for taking the current state and an action, and then producing a new state. They are the only place where state mutations are allowed in NgRx, ensuring predictability and traceability of changes.
+
+What is an Effect?
+Effects are used for managing side effects such as asynchronous operations and data communication (e.g., HTTP requests). They listen for actions dispatched to the store, perform some logic (like fetching data), and then dispatch new actions with the results.
+
+Effects are where you handle tasks such as fetching data, long-running tasks that produce multiple events, and other external interactions where your components don't need explicit knowledge of these interactions.
+
+What is State?
+State refers to the data and user interface (UI) conditions within an application. The application state is managed as an object in the NgRx' store module. 
+It is composed of multiple slices, each managed by a specific reducer.
+
+What are Selectors?
+Selectors are pure functions used for selecting, deriving, and composing pieces of state from the store. They provide a memoized way to access specific parts of the state without recomputing unless the initial state somehow changes.
+
+https://ngrx.io/images/guide/store/state-management-lifecycle.png
