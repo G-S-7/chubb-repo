@@ -1,0 +1,51 @@
+<h2>Trending Products Under ₹999</h2>
+<div class="products-container">
+    @for(id of trendingUnder999Products; track $index){
+        <div class="product-card">
+            <h3>{{products[id].name}}</h3>
+            <img src="{{products[id].image}}" alt="{{products[id].name}}" />
+            <p>₹{{products[id].price}}</p>
+            <p>{{products[id].description}}</p>
+            <button (click)="addToCart(products[id])"> Add to Cart </button>
+        </div>
+    }
+</div>
+<h2>Best Sellers</h2>
+<div class="products-container">
+    @for(id of bestSellers; track $index){
+        <div class="product-card">
+            <h3>{{products[id].name}}</h3>
+            <img src="{{products[id].image}}" alt="{{products[id].name}}" />
+            <p>₹{{products[id].price}}</p>
+            <p>{{products[id].description}}</p>
+            <button (click)="addToCart(products[id])"> Add to Cart </button>
+
+        </div>
+    }
+</div>
+<h2>Home Essentials</h2>
+<div class="products-container">
+    @for(id of homeEssentials; track $index){
+        <div class="product-card">
+            <h3>{{products[id].name}}</h3>
+            <img src="{{products[id].image}}" alt="{{products[id].name}}" />
+            <p>₹{{products[id].price}}</p>
+            <p>{{products[id].description}}</p>
+            <button (click)="addToCart(products[id])"> Add to Cart </button>
+
+        </div>
+    }
+</div>
+<h2>Fashion Essentials</h2>
+<div class="products-container">
+    @for(id of fashionEssentials; track $index){
+        <div class="product-card">
+            <h3>{{products[id].name}}</h3>
+            <img src="{{products[id].image}}" alt="{{products[id].name}}" />
+            <p>₹{{products[id].price}}</p>
+            <p>{{products[id].description}}</p>
+            <button (click)="addToCart(products[id])"> Add to Cart </button>
+
+        </div>
+    }
+</div>

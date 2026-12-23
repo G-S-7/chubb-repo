@@ -1,0 +1,54 @@
+<div class="container">
+    <h2>Contact Us</h2>
+    <h3>We would love to hear from you!</h3>
+
+    <form #contactForm="ngForm" (ngSubmit)="sendMessage()">
+
+        <label>Name</label>
+        <input
+            type="text"
+            name="name"
+            [(ngModel)]="message.name"
+            required
+            minlength="2"
+            #name="ngModel">
+
+        @if(name.invalid && name.touched){
+            <p class="error">Enter at least 2 characters</p>
+        }
+
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+            [(ngModel)]="message.email"
+            required
+            #email="ngModel">
+
+        @if(email.invalid && email.touched){
+            <p class="error">Enter a valid email address</p>
+        }
+
+        <label>Message</label>
+        <textarea
+            name="text"
+            [(ngModel)]="message.text"
+            required
+            #text="ngModel"></textarea>
+
+        @if(text.invalid && text.touched){
+            <p class="error">Enter a message</p>
+        }
+
+        <button type="submit" [disabled]="contactForm.invalid">
+            Send Message
+        </button>
+
+    </form>
+
+    @if(submitted){
+        <div class="success">
+            Thank you for contacting us!
+        </div>
+    }
+</div>

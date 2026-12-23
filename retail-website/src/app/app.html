@@ -1,0 +1,13 @@
+<h1>ShopFromHome</h1>
+<nav>
+  <a routerLink="">Home</a>
+  <a routerLink="/products">Products</a>
+  <input type="text" [(ngModel)]="searchInput" placeholder="Search...">
+  <button (click)="search()">Search</button>
+  <a routerLink="/cart">Cart ({{cartService.cartItems.length}})</a>
+  <a routerLink="/about">About Us</a>
+  <a routerLink="/contact">Contact Us</a>
+</nav>
+<div style="margin:1em">
+  <router-outlet></router-outlet>
+</div>
