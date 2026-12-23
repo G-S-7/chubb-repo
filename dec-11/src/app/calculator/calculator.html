@@ -1,0 +1,6 @@
+<input type="number" [value]="a" (input)="a = $event.target.valueAsNumber" placeholder="a">
+<input type="string" [value]="op" (input)="op = $event.target.value" placeholder="operator">
+<input type="number" [value]="b" (input)="b = $event.target.valueAsNumber" placeholder="b">
+
+<button (click)="calculate()">Calculate</button>
+<p>{{result}}</p>

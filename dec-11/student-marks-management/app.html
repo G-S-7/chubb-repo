@@ -1,0 +1,12 @@
+<h1>Student Management Portal</h1>
+
+<h2>Parent Component</h2>
+
+<p>Student Name: {{ name }}</p>
+<p>Total Marks: {{ total }}</p>
+<p> Result: {{result}}</p>
+<hr>
+
+<app-student
+    (totalChanged)="updateTotal($event)">
+</app-student>
