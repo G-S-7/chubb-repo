@@ -1,0 +1,46 @@
+<button (click)="togglesShowProducts()">
+    {{showProducts ? 'Hide Products': 'Show Products'}}
+</button>
+<button (click)="products=[]">Clear Products</button>
+@if(showProducts){
+    <table border="1" style="border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>SNo.</th>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Action</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(product of products; track $index){
+            <tr>
+                <td>{{$index+1}}</td>
+                <td>{{product.id}}</td>
+                <td>{{product.name}}</td>
+                <td>{{product.price}}</td>
+                <td>
+                    @if(product.stock > 5){ In Stock }
+                    @else if(product.stock > 0) { Low Stock }
+                    @else { Out of Stock }
+                </td>
+                <td>
+                    <a [routerLink]="['/view-product', product.id]">View Details</a>
+                </td>
+                <td>
+                    <button (click)="products =products.filter((_, i)=>i!==$index)">Delete</button>
+                </td>
+            </tr>
+        }@empty{
+            <tr><td colspan="6">No products available</td></tr>
+        }
+    </tbody>
+</table>
+}
+@else{
+    <p>Product list is hidden.</p>
+}
+<router-outlet></router-outlet>

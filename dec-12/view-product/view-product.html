@@ -1,0 +1,11 @@
+@if(product){
+    <h1>{{product.name}}</h1>
+<h1>{{product.thumbnail}}</h1>
+<p>Price: {{product.price}}</p>
+<p>Stock: {{product.stock}}</p>
+}
+@else{
+    <p>Product not found.</p>
+}
+
+<button (click)="goBack()">Back to Products</button>
