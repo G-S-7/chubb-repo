@@ -1,0 +1,148 @@
+<!-- <h1>Employee Management Portal</h1>
+<hr>
+<app-employee-form></app-employee-form> -->
+<!-- Template driven form -->
+
+
+
+<!-- Tasks -->
+<!-- <h2>Student Grades</h2>
+<table border="1" >
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(student of students; track student.name){
+            <tr>
+            <td>
+                {{student.name}}
+            </td>
+            <td>
+                {{student.marks}}
+            </td>
+            <td>
+                @if(student.marks>=90) {A+}
+                @else if(student.marks>=75) {A}
+                @else if(student.marks>=60) {B}
+                @else if(student.marks>=35) {C}
+                @else {Fail}
+            </td>
+            </tr>
+            
+        }
+    </tbody>
+</table> 
+<br>
+<hr>
+<br> <h1>
+    Product Stock Status</h1>
+<table >
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Stock Quantity</th>
+            <th>Stock Status</th>
+            <th>Purchase</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(product of products; track product.id){
+            <tr>
+            <td>
+                {{product.id}}
+            </td>
+            <td>
+                {{product.name}}
+            </td>
+            <td>
+                {{product.stock}}
+            </td>
+            @if(product.stock>5) {<td color="green">In Stock</td>}
+            @else if(product.stock>0) {<td color="orange">Low Stock</td>}
+            @else if(product.stock==0) {<td color="red">Out of Stock</td>}
+            <td>
+                @if(product.stock>0) {<button>Purchase</button>}
+                @else {<button disabled>Purchase</button>}
+            </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<br>
+<hr>
+<br>
+<h1>Day of the Week</h1>
+<button (click)="day=1">1</button>
+<button (click)="day=2">2</button>
+<button (click)="day=3">3</button>
+<button (click)="day=4">4</button>
+<button (click)="day=5">5</button>
+<button (click)="day=6">6</button>
+<button (click)="day=7">7</button>
+@switch(day){
+    @case(1){ Monday}
+    @case (2) {Tuesday}
+    @case (3){ Wednesday}
+    @case( 4){ Thursday}
+    @case (5){ Friday}
+    @case (6){ Saturday}
+    @case (7){ Sunday}
+    @default{Invalid Day}
+}<br>
+<hr>
+<br>
+<button (click)="toggleShow()">
+    @if(!show){Show}
+    @else{Hide}
+</button>
+<br>
+<br>
+@if(show){
+    @for(city of cities; track $index){
+        {{$index + 1}} - {{city}} - <button (click)="deleteCity($index)">Delete</button>
+        <br>
+<br>
+    }
+    @empty{
+        No cities available
+    }
+}
+@else{
+    No cities to show.
+} -->
+
+
+
+
+<app-reactive-employee></app-reactive-employee>
+ <!-- employee-rf reactive forms -->
+
+
+ <!-- <app-customer-management></app-customer-management> -->
+  <!-- <app-purchase-order></app-purchase-order> -->
+<!-- <app-employee-work-experience></app-employee-work-experience> -->
+<!-- <app-account-registration></app-account-registration> -->
+ <!-- <app-rxjs-demo></app-rxjs-demo> -->
+  <!-- <app-countdown-timer></app-countdown-timer> -->
+
+
+<!-- cart-demo: async pipe and rxjs application -->
+
+
+  <!-- <h1>Shopping Portal</h1>
+<app-products></app-products>
+<hr>
+<button (click)="toggleCart()">Show / Hide Cart</button>
+@if (showCart()) {
+  <app-cart></app-cart>
+} -->
+
+
+
+
+<!-- <app-cricket-score></app-cricket-score> -->

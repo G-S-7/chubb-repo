@@ -1,0 +1,21 @@
+h2{
+    width: max-content;
+    background-color: blue;
+    color: white;
+    padding: 1em;
+}
+button{
+    background-color: red;
+    color: white;
+}
+
+div{
+    width: 100%
+}
+label{
+    padding: 1em;
+}
+input{
+    margin: 10px;
+}
+

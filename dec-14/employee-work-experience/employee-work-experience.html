@@ -1,0 +1,55 @@
+<h2>Employee Work Experience</h2>
+<form [formGroup]="employeeForm"
+    (ngSubmit)="submitDetails()">
+    <label>Employee Name</label>
+    <input type="text" formControlName="employeeName">
+    <br>
+    <label>Email</label>
+    <input type="text" formControlName="employeeEmail">
+    <div formArrayName="experiences">
+        @for(experience of experiences.controls; track experience){
+            <fieldset [formGroupName]="$index">
+                <legend>Experience {{$index+1}}</legend>
+
+                <button type="button" (click)="removeExperience($index)">
+                    Remove
+                </button>
+                <br>
+
+                <label>Company Name</label>
+                <input type="text" formControlName="company">
+                <br>
+
+                <label>Designation</label>
+                <input type="text" formControlName="designation">
+                <br>
+
+                <label>Years of Experience</label>
+                <input type="number" formControlName="yoe">
+                <br>
+
+                <label>Previous Salary</label>
+                <input type="number" formControlName="prev_salary">
+                <br>
+            </fieldset>
+            <br>
+        }
+        @empty{
+            <p>No work experience added</p>
+        }
+    </div>
+
+    <button type="button" (click)="addExperience()">
+        + Add Experience
+    </button>
+
+    <hr>
+
+    <p>Total Companies: {{experiences.length}}</p>
+    <p>Total Experience: {{totalExperience}} Years</p>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid || experiences.length===0">
+        Submit
+    </button>
+</form>
