@@ -1,0 +1,44 @@
+EmployeeController.cs:
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebApplication1.Controllers
+{
+    public class EmployeeController : Controller
+    {
+        public IActionResult Index()
+        {
+            return View();
+        }
+        public IActionResult Department()
+        {
+            return View();
+        }
+        public IActionResult Salary()
+        {
+            return View();
+        }
+    }
+}
+
+Views/Employee/Index.cshtml:
+Employee Index Page
+
+Views/Employee/Department.cshtml:
+Employee Department Details Page
+
+Views/Employee/Salary.cshtml:
+Employee Salary Details Page
+
+_Layout.cshtml: Add the following
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Employee</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Department">Department</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Salary">Salary</a>
+</li>
+
+
+
