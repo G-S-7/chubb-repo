@@ -1,0 +1,55 @@
+<h1>Employee Management System</h1>
+<!-- POST: Add Employee -->
+<h2>Add Employee</h2>
+<form (ngSubmit)="addEmployee()">
+    <input type="text" name="name" placeholder="Employee Name"
+    [(ngModel)]="newEmployee.name" required>
+    <input
+        type="text"
+        name="designation"
+        placeholder="Designation"
+        [(ngModel)]="newEmployee.designation"
+        required
+    >
+
+    <input
+        type="text"
+        name="department"
+        placeholder="Department"
+        [(ngModel)]="newEmployee.department"
+        required
+    >
+
+    <button type="submit">Add Employee</button>
+</form>
+<!-- GET BY ID -->
+<h2>Search Employee</h2>
+<input type="number" placeholder="Enter Employee ID" [(ngModel)]="searchId">
+<button (click)="loadEmployeeById()">Search</button>
+<!-- GET ALL -->
+<button (click)="loadEmployees()">Load Employees Data</button>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Department</th>
+        <th>Actions</th>
+    </tr>
+    @for(emp of employees(); track emp.id){
+        <tr>
+            <td>{{emp.id}}</td>
+            <td>{{emp.name}}</td>
+            <td>{{emp.designation}}</td>
+            <td>{{emp.department}}</td>
+            <td>
+                <button (click)="deleteEmployee(emp.id)">Delete</button>
+            </td>
+        </tr>
+    }
+    @empty{
+        <tr>
+            <td colspan="5">Employee data is unavailable</td>
+        </tr>
+    }
+</table>

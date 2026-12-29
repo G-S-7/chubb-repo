@@ -1,0 +1,120 @@
+<h1>Products</h1>
+<button (click)="add.set(true);">Add Product</button>
+@if(add()){
+  <h2>Add New Product</h2>
+
+<form [formGroup]="productForm" (ngSubmit)="addProduct()">
+
+  <!-- Title -->
+  <div>
+    <label>Title</label>
+    <input type="text" formControlName="title">
+
+    @if (productForm.controls.title.touched &&
+         productForm.controls.title.hasError('required')) {
+      <small>Title is required</small>
+    }
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label>Description</label>
+    <textarea formControlName="description"></textarea>
+
+    @if (productForm.controls.description.touched &&
+         productForm.controls.description.hasError('required')) {
+      <small>Description is required</small>
+    }
+  </div>
+
+  <!-- Category -->
+  <div>
+    <label>Category</label>
+    <input type="text" formControlName="category">
+
+    @if (productForm.controls.category.touched &&
+         productForm.controls.category.hasError('required')) {
+      <small>Category is required</small>
+    }
+  </div>
+
+  <!-- Price -->
+  <div>
+    <label>Price</label>
+    <input type="number" formControlName="price">
+
+    @if (productForm.controls.price.touched &&
+         productForm.controls.price.invalid) {
+      <small>Price must be greater than 0</small>
+    }
+  </div>
+
+  <!-- Stock -->
+  <div>
+    <label>Stock</label>
+    <input type="number" formControlName="stock">
+
+    @if (productForm.controls.stock.touched &&
+         productForm.controls.stock.invalid) {
+      <small>Stock cannot be negative</small>
+    }
+  </div>
+
+  <!-- Image URL -->
+  <div>
+    <label>Image URL</label>
+    <input type="url" formControlName="thumbnail">
+
+    @if (productForm.controls.thumbnail.touched &&
+         productForm.controls.thumbnail.hasError('required')) {
+      <small>Image URL is required</small>
+    }
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">
+    Add Product
+  </button>
+
+</form>
+}
+<div class="products-container">
+  @for (product of products(); track product.id) {
+    <div class="product-card">
+
+      <img
+        [src]="product.thumbnail"
+        [alt]="product.title"
+        class="product-image"
+      >
+
+      <div class="product-info">
+        <span class="category">{{ product.category }}</span>
+
+        <h2>{{ product.title }}</h2>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <p class="stock">
+          @if (product.stock > 0) {
+            <span class="available">
+              In Stock ({{ product.stock }})
+            </span>
+          } @else {
+            <span class="unavailable">Out of Stock</span>
+          }
+        </p>
+
+        <a
+          [routerLink]="['/products', product.id]"
+          class="details-btn"
+        >
+          View Product Details
+        </a>
+      </div>
+
+    </div>
+  }
+  @empty {
+    <p>No products available</p>
+  }
+</div>

@@ -1,0 +1,48 @@
+<h1>Product Details</h1>
+
+@if (product(); as p) {
+  <div class="product-details">
+
+    <img
+      [src]="p.thumbnail"
+      [alt]="p.title"
+      width="200"
+    >
+
+    <h2>{{ p.title }}</h2>
+
+    <p>{{ p.description }}</p>
+
+    <p>Category: {{ p.category }}</p>
+
+    <p>Price: ₹{{ p.price }}</p>
+
+    <p>Stock: {{ p.stock }}</p>
+    
+
+    <form [formGroup]="updateForm" (ngSubmit)="update()">
+
+      <input type="text" formControlName="title">
+
+      <textarea formControlName="description"></textarea>
+
+      <input type="text" formControlName="category">
+
+      <input type="number" formControlName="price">
+
+      <input type="number" formControlName="stock">
+
+      <input type="url" formControlName="thumbnail">
+
+      <button type="submit" [disabled]="updateForm.invalid">Update Product</button>
+
+    </form>
+
+    <button type="button" (click)="delete()">
+      Delete Product
+    </button>
+
+  </div>
+} @else {
+  <p>Loading product...</p>
+}
